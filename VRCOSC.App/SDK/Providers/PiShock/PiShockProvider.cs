@@ -56,7 +56,7 @@ public class PiShockProvider
             var shockersPopulated = await populateShockers();
             if (!shockersPopulated.IsSuccess) return false;
 
-            webSocket = new WebSocketClient($"{broker_endpoint}?Username={credentials.Username}&ApiKey={credentials.ApiKey}", 2000, 3);
+            webSocket = new WebSocketClient($"{broker_endpoint}?Username={credentials.Username}&ApiKey={credentials.ApiKey}", 2000, 6);
             webSocket.OnWsDisconnected += () => initialised = false;
             await webSocket.ConnectAsync();
 
@@ -80,10 +80,7 @@ public class PiShockProvider
         try
         {
             if (webSocket is not null)
-            {
                 await webSocket.DisconnectAsync();
-                webSocket.Dispose();
-            }
 
             if (serialTask is not null)
                 await serialTask.CancelAndWaitAsync();

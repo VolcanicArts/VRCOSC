@@ -32,7 +32,7 @@ public abstract class WebSocketHeartrateProvider : HeartrateProvider
         if (client is not null) throw new InvalidOperationException("Call Teardown before re-initialising");
         if (WebsocketUri is null) throw new InvalidOperationException("WebsocketUri is null");
 
-        client = new WebSocketClient(WebsocketUri.ToString(), 2000, 5);
+        client = new WebSocketClient(WebsocketUri.ToString(), 2000, 6);
 
         client.OnWsConnected += () =>
         {
@@ -57,10 +57,9 @@ public abstract class WebSocketHeartrateProvider : HeartrateProvider
     /// </summary>
     public override async Task Teardown()
     {
-        if (client is null || !client.IsConnected) return;
+        if (client is null) return;
 
         await client.DisconnectAsync();
-
         client = null;
     }
 
