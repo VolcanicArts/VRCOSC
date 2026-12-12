@@ -305,7 +305,7 @@ public class PiShockProvider
     {
         if (!initialised) return new PiShockResult(false, "Provider not initialised");
 
-        await executeAsync($"c{hubId}-ops", [shockerId], mode, intensity, duration);
+        await executeAsync($"c{hubId}-ops", shockerId, mode, intensity, duration);
         return new PiShockResult(true, "Success");
     }
 
@@ -331,14 +331,13 @@ public class PiShockProvider
         }
 
         var tasks = shareCodeArray.Select(shareCode => availableShockers.Single(shocker => shocker.ShareCode == shareCode))
-                                  .GroupBy(shocker => shocker.HubId)
-                                  .Select(group => executeAsync($"c{group.Key}-ops", group.Select(shocker => shocker.Id), mode, intensity, duration));
+                                  .Select(shocker => executeAsync($"c{shocker.HubId}-sops-{shocker.ShareCode}", shocker.Id, mode, intensity, duration));
 
         await Task.WhenAll(tasks);
         return new PiShockResult(true, "Success");
     }
 
-    private async Task executeAsync(string channel, IEnumerable<int> shockerIds, PiShockMode mode, int intensity, int duration)
+    private async Task executeAsync(string channel, int shockerId, PiShockMode mode, int intensity, int duration)
     {
         if (mode == PiShockMode.End)
         {
@@ -353,26 +352,29 @@ public class PiShockProvider
 
         var content = JsonSerializer.Serialize(new PiShockPublishOperation
         {
-            Commands = shockerIds.Select(shockerId => new PiShockPublishCommand
-            {
-                Target = channel,
-                Body = new PiShockPublishCommandBody
+            Commands =
+            [
+                new PiShockPublishCommand
                 {
-                    ShockerId = shockerId,
-                    Mode = mode.ToCode(),
-                    Intensity = intensity,
-                    Duration = duration,
-                    Repeating = false,
-                    LogData = new PiShockPublishCommandLogData
+                    Target = channel,
+                    Body = new PiShockPublishCommandBody
                     {
-                        User = userId,
-                        Type = "sc",
-                        Warning = false,
-                        Hold = false,
-                        Origin = $"{AppManager.APP_NAME}-{credentials.Username}"
+                        ShockerId = shockerId,
+                        Mode = mode.ToCode(),
+                        Intensity = intensity,
+                        Duration = duration,
+                        Repeating = false,
+                        LogData = new PiShockPublishCommandLogData
+                        {
+                            User = userId,
+                            Type = "sc",
+                            Warning = false,
+                            Hold = false,
+                            Origin = $"{AppManager.APP_NAME}-{credentials.Username}"
+                        }
                     }
                 }
-            }).ToArray()
+            ]
         }, serialiserOptions);
 
         if (!webSocket!.IsConnected)
