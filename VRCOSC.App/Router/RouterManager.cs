@@ -130,6 +130,7 @@ public class RouterManager
 
         senders.Clear();
         receivers.Clear();
+        started = false;
     }
 
     private Task onParameterReceived(VRChatOSCMessage message)
