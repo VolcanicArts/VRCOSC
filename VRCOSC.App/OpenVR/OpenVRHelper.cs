@@ -41,7 +41,7 @@ internal static class OpenVRHelper
         };
 
         Valve.VR.OpenVR.Compositor.GetFrameTiming(ref frameTiming, 0);
-        return frameTiming.m_flTotalRenderGpuMs;
+        return frameTiming.m_flClientFrameIntervalMs;
     }
 
     internal static Transform[] GetPoses()

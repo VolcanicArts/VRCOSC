@@ -149,7 +149,8 @@ public class OpenVRManager
     {
         if (!Initialised) return;
 
-        FPS = 1000f / OpenVRHelper.GetFrameTimeMilli();
+        var intervalMs = OpenVRHelper.GetFrameTimeMilli();
+        FPS = intervalMs > 0f ? 1000f / intervalMs : 0f;
     }
 
     private void updateIsUserPresent()
