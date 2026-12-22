@@ -114,7 +114,7 @@ public partial class MainWindow
 
         async Task run()
         {
-            if (SettingsManager.GetInstance().GetValue<bool>(VRCOSCSetting.StartInTray))
+            if (SettingsManager.GetInstance().GetValue<StartInTrayMode>(VRCOSCSetting.StartInTray) == StartInTrayMode.On || LaunchOptions?.Tray == true)
             {
                 // required for some windows scheduling funkiness
                 await Task.Delay(100);

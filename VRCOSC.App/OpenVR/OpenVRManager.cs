@@ -16,6 +16,7 @@ using Valve.VR;
 using VRCOSC.App.OpenVR.Device;
 using VRCOSC.App.OpenVR.Metadata;
 using VRCOSC.App.Settings;
+using VRCOSC.App.UI.Windows;
 using VRCOSC.App.Utils;
 
 #if !DEBUG
@@ -108,6 +109,11 @@ public class OpenVRManager
         manageManifests();
         input.Init();
         Initialised = true;
+
+        if (SettingsManager.GetInstance().GetValue<StartInTrayMode>(VRCOSCSetting.StartInTray) == StartInTrayMode.VROnly)
+        {
+            MainWindow.GetInstance().TransitionTray(true);
+        }
 
         return Task.CompletedTask;
     }

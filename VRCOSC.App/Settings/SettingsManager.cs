@@ -50,7 +50,7 @@ public class SettingsManager
 
     private void writeDefaults()
     {
-        setDefault(VRCOSCSetting.StartInTray, false);
+        setDefault(VRCOSCSetting.StartInTray, StartInTrayMode.Off);
         setDefault(VRCOSCSetting.AutomaticProfileSwitching, false);
         setDefault(VRCOSCSetting.VRCAutoStart, false);
         setDefault(VRCOSCSetting.VRCAutoStop, false);
@@ -175,4 +175,11 @@ public enum SpeechModel
     Custom = 0,
     Tiny = 1,
     Small = 2
+}
+
+public enum StartInTrayMode
+{
+    Off = 0,
+    On = 1,
+    VROnly = 2
 }

@@ -18,8 +18,9 @@ public partial class GeneralView
     }
 
     public IEnumerable<Theme> ThemeSource => Enum.GetValues<Theme>();
+    public IEnumerable<StartInTrayMode> StartInTraySource => Enum.GetValues<StartInTrayMode>();
 
     public Observable<Theme> Theme => SettingsManager.GetInstance().GetObservable<Theme>(VRCOSCSetting.Theme);
-    public Observable<bool> StartInTray => SettingsManager.GetInstance().GetObservable<bool>(VRCOSCSetting.StartInTray);
+    public Observable<StartInTrayMode> StartInTray => SettingsManager.GetInstance().GetObservable<StartInTrayMode>(VRCOSCSetting.StartInTray);
     public Observable<bool> TrayOnClose => SettingsManager.GetInstance().GetObservable<bool>(VRCOSCSetting.TrayOnClose);
 }
