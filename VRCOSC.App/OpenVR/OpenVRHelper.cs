@@ -35,13 +35,22 @@ internal static class OpenVRHelper
 
     internal static float GetFrameTimeMilli()
     {
-        var frameTiming = new Compositor_FrameTiming
-        {
-            m_nSize = compositor_frametiming_size
-        };
+        var timings = new Compositor_FrameTiming[128];
+        timings[0].m_nSize = compositor_frametiming_size;
 
-        Valve.VR.OpenVR.Compositor.GetFrameTiming(ref frameTiming, 0);
-        return frameTiming.m_flClientFrameIntervalMs;
+        var count = (int)Valve.VR.OpenVR.Compositor.GetFrameTimings(timings);
+        if (count < 2) return 0f;
+
+        var newest = timings[count - 1].m_flSystemTimeInSeconds;
+        var first = count - 1;
+
+        while (first > 0 && newest - timings[first - 1].m_flSystemTimeInSeconds <= 1f)
+            first--;
+
+        var timeSpan = newest - timings[first].m_flSystemTimeInSeconds;
+        var intervals = count - 1 - first;
+
+        return timeSpan > 0d && intervals > 0 ? (float)(timeSpan * 1000f / intervals) : 0f;
     }
 
     internal static Transform[] GetPoses()
