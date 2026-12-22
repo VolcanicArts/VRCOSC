@@ -33,7 +33,7 @@ public class VRChatOSCClient
 
     public VRChatOSCClient()
     {
-        client.Timeout = TimeSpan.FromSeconds(2);
+        client.Timeout = TimeSpan.FromSeconds(5);
 
         receiver.OnPacketReceived += async packet =>
         {

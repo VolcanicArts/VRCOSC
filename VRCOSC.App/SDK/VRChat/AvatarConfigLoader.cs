@@ -4,23 +4,29 @@
 using System;
 using System.IO;
 using System.Linq;
-using Newtonsoft.Json;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using VRCOSC.App.Utils;
 
 namespace VRCOSC.App.SDK.VRChat;
 
 public class AvatarConfig
 {
-    [JsonProperty("id")]
-    public string Id = null!;
+    [JsonPropertyName("id")]
+    public string Id { get; set; } = null!;
 
-    [JsonProperty("name")]
-    public string Name = null!;
+    [JsonPropertyName("name")]
+    public string Name { get; set; } = null!;
 }
 
 public static class AvatarConfigLoader
 {
     private static readonly string vr_chat_osc_folder_path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData).Replace("Roaming", "LocalLow"), "VRChat", "VRChat", "OSC");
+
+    private static readonly JsonSerializerOptions json_options = new()
+    {
+        MaxDepth = 128
+    };
 
     public static AvatarConfig? LoadConfigFor(string avatarId)
     {
@@ -72,7 +78,7 @@ public static class AvatarConfigLoader
 
         var avatarFile = avatarIdFiles.First();
 
-        return JsonConvert.DeserializeObject<AvatarConfig>(File.ReadAllText(avatarFile));
+        return JsonSerializer.Deserialize<AvatarConfig>(File.ReadAllText(avatarFile), json_options);
     }
 
     /// <summary>
