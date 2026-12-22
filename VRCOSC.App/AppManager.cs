@@ -210,7 +210,15 @@ internal class AppManager : IVRCClientEventHandler
 
     public VRChatParameter? GetParameter(string name)
     {
-        return parameterCache.SingleOrDefault(p => p.Key.Name == name).Value.Parameter;
+        var floatDefinition = new ParameterDefinition(name, ParameterType.Float);
+        var intDefinition = new ParameterDefinition(name, ParameterType.Int);
+        var boolDefinition = new ParameterDefinition(name, ParameterType.Bool);
+
+        if (parameterCache.TryGetValue(floatDefinition, out var floatValue)) return floatValue.Parameter;
+        if (parameterCache.TryGetValue(intDefinition, out var intValue)) return intValue.Parameter;
+        if (parameterCache.TryGetValue(boolDefinition, out var boolValue)) return boolValue.Parameter;
+
+        return null;
     }
 
     public VRChatParameter? GetParameter<T>(string name)
